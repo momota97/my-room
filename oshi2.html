@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About My Favorite - Momota's Room</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
+
+<style>
+    /* 全体設定 */
+    body {
+        font-family: 'Hachi Maru Pop', cursive, sans-serif;
+        color: #ff8fc5;
+        margin: 0;
+        min-height: 100vh;
+        background-color: #fff0f9;
+        background-image: radial-gradient(#ffffff 15%, transparent 15%),
+                          radial-gradient(#ffffff 15%, transparent 15%);
+        background-position: 0 0, 20px 20px;
+        background-size: 40px 40px;
+    }
+
+    .site-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-x: hidden;
+    }
+
+    /* 1. タイトルエリア */
+    .title-card {
+        background: rgba(255, 254, 255, 0.9);
+        padding: 40px 30px;
+        text-align: center;
+        width: 100%;
+        max-width: 650px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        box-sizing: border-box;
+    }
+
+    .title-card h1 {
+        margin: 0;
+        white-space: nowrap;
+        font-size: clamp(1.1em, 5vw, 2.2em);
+    }
+
+    /* 2. キャラクタープロフィールエリア（画像レイアウト再現） */
+    .bottom-columns {
+        display: flex;
+        gap: 14px;
+        width: 100%;
+        max-width: 650px;
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    @media (max-width: 768px) {
+        .bottom-columns {
+            flex-direction: column;
+            align-items: center;
+        }
+        .left-col, .right-col {
+            width: 100%;
+            flex: none;
+        }
+        .novel-textbox-wrapper {
+            width: 100% !important;
+            margin-left: 0 !important;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .wappen-deco {
+            width: 50px !important;
+            bottom: -15px !important;
+            right: -10px !important;
+            opacity: 1 !important;
+        }
+    }
+
+    /* 左カラム：大きめのキャラ立ち絵 ＋ ノベル風テキストボックス */
+    .left-col {
+        flex: 1.35;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+    }
+
+    .profile-img-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        width: 100%;
+        min-height: 310px;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+
+    .pyoko-img {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        display: block;
+        transform-origin: bottom center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .floating-item {
+        position: absolute;
+        bottom: 40px;
+        color: #ff8fc5;
+        z-index: 2;
+        pointer-events: none;
+        user-select: none;
+        opacity: 0;
+        animation: float-up 3.5s infinite linear;
+    }
+
+    .f-item1 { left: 3%;  font-size: 1.4em; animation-delay: 0s; }
+    .f-item2 { left: 18%; font-size: 1.1em; animation-delay: 1.5s; }
+    .f-item3 { left: 8%;  font-size: 1.6em; animation-delay: 2.5s; }
+
+    .f-item4 { left: 78%; font-size: 1.2em; animation-delay: 0.8s; }
+    .f-item5 { left: 90%; font-size: 1.5em; animation-delay: 2.0s; }
+    .f-item6 { left: 82%; font-size: 1.0em; animation-delay: 3.1s; }
+
+    @keyframes float-up {
+        0% {
+            transform: translateY(0);
+            opacity: 0;
+        }
+        15% {
+            opacity: 0.85;
+        }
+        85% {
+            opacity: 0.85;
+        }
+        100% {
+            transform: translateY(-260px);
+            opacity: 0;
+        }
+    }
+
+    /* ノベルゲーム風テキストボックス */
+    .novel-textbox-wrapper {
+        position: relative;
+        width: 100%;
+        margin-top: -100px;
+        margin-left: 5px;
+        z-index: 5;
+        box-sizing: border-box;
+    }
+
+    .novel-name-tab {
+        display: inline-block;
+        background: #ff80bf;
+        color: #ffffff;
+        font-size: 0.78em;
+        font-weight: bold;
+        padding: 3px 22px 2px 14px;
+        border-radius: 6px 6px 0 0;
+        margin-left: 8px;
+        letter-spacing: 0.05em;
+        box-shadow: 0 -2px 6px rgba(255, 143, 197, 0.15);
+    }
+
+    .novel-dialogue-box {
+        position: relative;
+        background: rgba(255, 255, 255, 0.92);
+        border: 2px solid #ff80bf;
+        border-radius: 8px;
+        padding: 14px 16px 22px 16px;
+        min-height: 70px;
+        box-sizing: border-box;
+        box-shadow: 0 4px 15px rgba(255, 143, 197, 0.15);
+        color: #555;
+        font-size: 0.82em;
+        line-height: 1.55;
+        cursor: pointer;
+        user-select: none;
+        text-shadow:
+            1px 1px 0 #fff, -1px -1px 0 #fff,
+            -1px 1px 0 #fff, 1px -1px 0 #fff,
+            0px 1px 0 #fff, 0 -1px 0 #fff,
+            -1px 0 0 #fff, 1px 0 0 #fff;
+    }
+
+    .novel-next-icon {
+        position: absolute;
+        bottom: 5px;
+        right: 10px;
+        color: #ff80bf;
+        font-size: 0.7em;
+        animation: bounce-arrow 1s infinite alternate;
+    }
+
+    @keyframes bounce-arrow {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(3px); }
+    }
+
+    /* 右カラム：キャラ名前画像 ＋ コンパクトなプロフィールカード */
+    .right-col {
+        flex: 0.85;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: flex-end;
+    }
+
+    .char-name-img-box {
+        width: 100%;
+        text-align: center;
+    }
+
+    .char-name-img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    /* 共通カードスタイル */
+    .info-card {
+        position: relative;
+        background: rgba(255, 254, 255, 0.9);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        box-sizing: border-box;
+    }
+
+    /* コンパクト化したプロフィール専用カード */
+    .profile-info-card {
+        padding: 12px 14px 100px 14px;
+        overflow: visible;
+    }
+
+    /* 🎀 右上リボン装飾 */
+    .ribbon-deco {
+        position: absolute;
+        top: -5px;
+        right: -25px;
+        width: 100px;
+        height: auto;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    /* プロフィール表（コンパクト設定） */
+    .profile-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .profile-table th, .profile-table td {
+        padding: 5px 2px;
+        border-bottom: 1px solid #ffeaf4;
+        font-size: 0.75em;
+    }
+    .profile-table tr:last-child th,
+    .profile-table tr:last-child td {
+        border-bottom: none;
+    }
+    .profile-table th {
+        width: 38%;
+        color: #ff8fc5;
+        text-align: left;
+        font-weight: bold;
+    }
+    .profile-table td {
+        color: #666;
+    }
+
+    /* プロフィールカード右下のミニキャラ画像 */
+    .profile-mini-chara {
+        position: absolute;
+        bottom: 0px;
+        right: 8px;
+        width: 110px;
+        height: auto;
+        z-index: 6;
+        pointer-events: none;
+    }
+
+    /* 🌸 独立セクション共通コンテナ */
+    .section-container {
+        width: 100%;
+        max-width: 650px;
+        margin-top: 35px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .section-divider {
+        width: 100%;
+        border-top: 2px dashed #ff8fc5;
+        margin-bottom: 25px;
+    }
+
+    .section-container h2 {
+        font-size: clamp(0.95em, 4vw, 1.3em);
+        white-space: nowrap;
+        margin: 0 auto 25px auto;
+        text-align: center;
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(255, 254, 255, 0.9);
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        color: #ff8fc5;
+    }
+
+    /* タイトル位置用親コンテナ */
+    .section-title-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    .love-card {
+        text-align: left;
+    }
+
+    .wappen-deco {
+        position: absolute;
+        bottom: -20px;
+        right: -15px;
+        width: 130px;
+        height: auto;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    .love-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 15px 0;
+    }
+
+    .love-list li {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 10px;
+        font-size: 0.85em;
+        line-height: 1.6;
+        color: #666;
+    }
+
+    .love-list li::before {
+        content: '🎀';
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 0.85em;
+    }
+
+    .love-list li strong {
+        color: #ff8fc5;
+    }
+
+    .love-comment {
+        padding-top: 15px;
+        border-top: 1px dashed #ffe0ef;
+        color: #666;
+        font-size: 0.85em;
+        line-height: 1.7;
+    }
+
+    .love-comment p {
+        margin: 0;
+    }
+
+    /* 🎵 Image Song 専用装飾設定 */
+    .imagesong-card {
+        position: relative;
+        overflow: visible;
+    }
+
+    .deco-button-top,
+    .deco-button-bottom,
+    .deco-unicorn {
+        position: absolute;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    .deco-button-top {
+        top: -5px;
+        right: 50px;
+        width: 35px;
+        height: auto;
+    }
+
+    .deco-button-bottom {
+        top: 50px;
+        right: 10px;
+        width: 35px;
+        height: auto;
+    }
+
+    .deco-unicorn {
+        bottom: -10px;
+        right: -10px;
+        width: 140px;
+        height: auto;
+    }
+
+    .song-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .song-box {
+        background: #fff8fc;
+        padding: 15px 20px;
+        border-radius: 10px;
+        border: 1px solid #ffe0ef;
+        font-size: 0.85em;
+        color: #666;
+        line-height: 1.7;
+    }
+
+    .song-name {
+        color: #ff8fc5;
+        font-weight: bold;
+        font-size: 1.05em;
+    }
+
+    /* 📺 Check! Cute Scenes 専用カード設定 */
+    .cutescene-card {
+        position: relative;
+        overflow: visible;
+    }
+
+    /* 🧸 カクカク切り替わるキャラアニメーション設定（誠一） */
+    .seiichi-wrapper {
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    /* カード右下配置 */
+    .deco-seiichi-right {
+        bottom: 0px;
+        right: -10px;
+    }
+
+    .seiichi-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        transform-origin: bottom center;
+    }
+
+    /* 表情1：左傾き＋表示（前半） */
+    .seiichi-img.face1 {
+        animation: step-kaku1 1.6s steps(1) infinite;
+    }
+
+    /* 表情2：右傾き＋表示（後半） */
+    .seiichi-img.face2 {
+        animation: step-kaku2 1.6s steps(1) infinite;
+    }
+
+    /* 🐇 カクカク切り替わるキャラアニメーション設定（健三・タイトル左側） */
+    .kenzo-wrapper {
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    /* タイトル見出しの左隣に配置 */
+    .title-kenzo-left {
+        top: -20px;
+        left: -120px;
+    }
+
+    .kenzo-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        transform-origin: bottom center;
+    }
+
+    .kenzo-img.face1 {
+        animation: step-kaku1 1.6s steps(1) infinite;
+    }
+
+    .kenzo-img.face2 {
+        animation: step-kaku2 1.6s steps(1) infinite;
+    }
+
+    @keyframes step-kaku1 {
+        0%   { transform: rotate(-10deg); opacity: 1; }
+        50%  { transform: rotate(0deg); opacity: 0; }
+        100% { transform: rotate(-8deg); opacity: 1; }
+    }
+
+    @keyframes step-kaku2 {
+        0%   { transform: rotate(0deg); opacity: 0; }
+        50%  { transform: rotate(2deg); opacity: 1; }
+        100% { transform: rotate(0deg); opacity: 0; }
+    }
+
+    .scene-list {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .scene-item {
+        background: #fff8fc;
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid #ffe0ef;
+    }
+
+    .scene-title {
+        font-weight: bold;
+        color: #ff8fc5;
+        font-size: 0.9em;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .video-responsive {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .video-responsive iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .scene-desc {
+        margin-top: 10px;
+        font-size: 0.8em;
+        color: #666;
+        line-height: 1.5;
+    }
+
+    .gallery-intro-card {
+        position: relative;
+        overflow: visible;
+        background: rgba(255, 254, 255, 0.9);
+        border-radius: 12px;
+        padding: 18px 20px;
+        font-size: 0.85em;
+        color: #666;
+        line-height: 1.7;
+        text-align: left;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        box-sizing: border-box;
+        margin-bottom: 25px;
+    }
+
+    .deco-clip {
+        position: absolute;
+        top: -12px;
+        right: 20px;
+        width: 30px;
+        height: auto;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    .gallery-intro-card p {
+        margin: 0;
+    }
+
+    .gallery-list {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        width: 100%;
+    }
+
+    .gallery-item {
+        position: relative;
+        width: 100%;
+        max-width: 580px;
+        border-radius: 12px;
+        overflow: visible;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    /* 🫧 ギャラリー用・円形吹き出し */
+    .circle-bubble {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        background: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+        font-size: 0.95em;
+        color: #ff8fc5;
+        font-weight: bold;
+        z-index: 5;
+        line-height: 1.4;
+        isolation: isolate;
+        opacity: 0.9;
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
+    }
+
+    .bubble-bottom-left {
+        bottom: -20px;
+        left: -20px;
+    }
+    .bubble-bottom-left::after {
+        content: '';
+        position: absolute;
+        top: 12px;
+        right: 18px;
+        border-style: solid;
+        border-width: 0 10px 18px 10px;
+        border-color: transparent transparent #ffffff transparent;
+        transform: rotate(35deg);
+        z-index: -1;
+    }
+
+    .bubble-bottom-right {
+        bottom: -20px;
+        right: -20px;
+    }
+    .bubble-bottom-right::after {
+        content: '';
+        position: absolute;
+        top: 12px;
+        left: 18px;
+        border-style: solid;
+        border-width: 0 10px 18px 10px;
+        border-color: transparent transparent #ffffff transparent;
+        transform: rotate(-35deg);
+        z-index: -1;
+    }
+
+    /* 🪞 鏡の画像設定 */
+    .mirror-wrapper {
+        margin-top: 35px;
+        display: flex;
+        justify-content: center;
+        margin-left: -10px;
+    }
+
+    .mirror-img {
+        width: 100px;
+        height: auto;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.2s ease;
+    }
+
+    .mirror-img:hover {
+        transform: scale(1.03);
+    }
+
+    /* 振動キーフレームアニメーション */
+    .shake-anim {
+        animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        20% { transform: translate(-6px, 2px) rotate(-4deg); }
+        40% { transform: translate(6px, -2px) rotate(4deg); }
+        60% { transform: translate(-4px, 1px) rotate(-2deg); }
+        80% { transform: translate(4px, -1px) rotate(2deg); }
+        100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    /* スマホ表示時のサイズ調整 */
+    @media (max-width: 600px) {
+        .deco-button-top {
+            top: -8px;
+            right: 30px;
+            width: 25px;
+        }
+        .deco-button-bottom {
+            top: 40px;
+            right: -5px;
+            width: 25px;
+        }
+        .deco-unicorn {
+            bottom: -20px;
+            right: -15px;
+            width: 70px;
+        }
+        .seiichi-wrapper {
+            width: 70px;
+            height: 70px;
+        }
+        .deco-seiichi-right {
+            bottom: -15px;
+            right: -15px;
+        }
+        .kenzo-wrapper {
+            width: 80px;
+            height: 80px;
+        }
+        .title-kenzo-left {
+            top: 0px;
+            left: -35px;
+        }
+        .deco-clip {
+            top: -10px;
+            right: 15px;
+            width: 24px;
+        }
+        .circle-bubble {
+            width: 135px;
+            height: 135px;
+            font-size: 0.8em;
+            padding: 12px;
+        }
+        .bubble-bottom-left {
+            bottom: -10px;
+            left: -10px;
+        }
+        .bubble-bottom-right {
+            bottom: -10px;
+            right: -10px;
+        }
+        .bubble-bottom-left::after {
+            top: 8px;
+            right: 12px;
+            border-width: 0 7px 14px 7px;
+        }
+        .bubble-bottom-right::after {
+            top: 8px;
+            left: 12px;
+            border-width: 0 7px 14px 7px;
+        }
+        .mirror-img {
+            width: 50px;
+        }
+    }
+
+    /* もどるボタン */
+    .back-btn {
+        display: block;
+        margin: 20px auto 0;
+        max-width: 140px;
+        text-align: center;
+        padding: 8px 15px;
+        background-color: #ff8fc5;
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.85em;
+        transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), background-color 0.2s;
+    }
+    .back-btn:hover {
+        background-color: #ffb6c1;
+        transform: scale(1.08) translateY(-2px);
+    }
+</style>
+</head>
+<body>
+    <div class="site-container">
+
+        <!-- 1. タイトルエリア -->
+        <div class="title-card">
+            <h1>˙˚ʚ テスト用ページ ɞ˚˙</h1>
+        </div>
+
+        <!-- 2. キャラクタープロフィールエリア -->
+        <div class="bottom-columns">
+
+            <!-- 左側：キャラのイラスト ＋ キャラのテキストボックス -->
+            <div class="left-col">
+                <div class="profile-img-container">
+                    <span class="floating-item f-item1">♡</span>
+                    <span class="floating-item f-item2">✧</span>
+                    <span class="floating-item f-item3">♡</span>
+
+                    <span class="floating-item f-item4">✧</span>
+                    <span class="floating-item f-item5">♡</span>
+                    <span class="floating-item f-item6">✧</span>
+
+                    <img src="madoka_profile.png" class="pyoko-img" alt="推しの画像">
+                </div>
+
+                <!-- ノベルゲーム風テキストボックス -->
+                <div class="novel-textbox-wrapper">
+                    <div class="novel-name-tab">まどか</div>
+                    <div class="novel-dialogue-box" id="dialogueBox">
+                        <span id="dialogueText">だって仕事したくないんだもーん</span>
+                        <span class="novel-next-icon">▼</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：キャラの名前（画像挿入） ＋ キャラのプロフィール -->
+            <div class="right-col">
+                <!-- キャラの名前画像 -->
+                <div class="char-name-img-box">
+                    <img src="madoka_name.png" class="char-name-img" alt="恵美まどか CV.西山宏太朗">
+                </div>
+
+                <!-- 推しのプロフ -->
+                <div class="info-card profile-info-card">
+                    <table class="profile-table">
+                        <tr>
+                            <th>年齢</th>
+                            <td>22歳</td>
+                        </tr>
+                        <tr>
+                            <th>誕生日</th>
+                            <td>11月8日</td>
+                        </tr>
+                        <tr>
+                            <th>血液型</th>
+                            <td>AB型</td>
+                        </tr>
+                        <tr>
+                            <th>好きなもの</th>
+                            <td>二度寝</td>
+                        </tr>
+                        <tr>
+                            <th>嫌いなもの</th>
+                            <td>鏡 / 誠一の説教</td>
+                        </tr>
+                    </table>
+
+                    <!-- 右下のミニキャラ装飾（不要ならこのimgタグを削除） -->
+                    <img src="madoka.png" class="profile-mini-chara" alt="まどかミニキャラ">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 💖 Cute Point エリア -->
+        <div class="section-container">
+            <div class="section-divider"></div>
+
+            <h2>₊˚✧꒰ Cute Point ꒱✧˚₊</h2>
+
+            <div class="info-card love-card">
+                <img src="ornament_1.png" class="wappen-deco" alt="ワッペン">
+
+                <ul class="love-list">
+                    <li><strong>天使みたいな見た目：</strong> 華奢で色白な銀髪銀目！可憐で儚げな美少女にしか見えないのに、実は22歳男性で超毒舌なギャップが最高すぎる…👼 ぴょこんと生えてるアホ毛もかわいい💞</li>
+                    <li><strong>圧倒的ぐーたら探偵：</strong> 三度の飯より寝ることが大好きな超・怠け者。斜に構えたワガママなところも愛おしい💤</li>
+                    <li><strong>お世話され上手：</strong> 誠一に小言を言われ怒られつつ甘やかされ、健三には全力で崇め奉られている愛され力…✨ 甘いお菓子🧁と美味しい紅茶☕を飲んですくすく育ってね…💗</li>
+                </ul>
+
+                <div class="love-comment">
+                    <p>
+                        存在がかわいい！ 怒った時とか不機嫌なときにぷくって頬を膨らませるのがあざとすぎる😤<br>
+                        <br>
+                        誠一🧸と健三🐇をイメージしたぬいぐるみがベッドの近くに落ちてたり、<br>
+                        たまに触って遊んでるところが記録者大好きなんだろうなってわかって尊い…<br>
+                        <br>
+                        もっとたくさんかわいいお洋服を着てほしいな～🩰<br>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎵 Image Song エリア -->
+        <div class="section-container">
+            <div class="section-divider"></div>
+
+            <h2>₊˚✧꒰ Image Song ꒱✧˚₊</h2>
+
+            <div class="info-card love-card imagesong-card">
+                <!-- 🎀 配置素材画像 3点 -->
+                <img src="button_flower.png" class="deco-button-top" alt="ボタン装飾1">
+                <img src="button_normal.png" class="deco-button-bottom" alt="ボタン装飾2">
+                <img src="unicorn.png" class="deco-unicorn" alt="ユニコーン装飾">
+
+                <div class="song-list">
+                    <div class="song-box">
+                        ♪：<span class="song-name">「ワールドイズマイン」</span> / ryo<br>
+                        <br>
+                        世界で一番おひめさま♡ CPK! Remixも好き👑
+                    </div>
+                    
+                    <div class="song-box">
+                        ♪：<span class="song-name">「グリズリーに襲われたら♡」</span> / 神宿<br>
+                        <br>
+                        パジャマだって駆けつけてね♡
+                    </div>
+
+                    <div class="song-box">
+                        ♪：<span class="song-name">「ボイドロイド」</span> / r-906<br>
+                        <br>
+                        詞が無かったら届かない 詞があっても届かない
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📺 Check! Cute Scenes エリア -->
+        <div class="section-container">
+            <div class="section-divider"></div>
+
+            <!-- タイトル位置用のコンテナ -->
+            <div class="section-title-wrapper">
+                <!-- 🐇 キャラ画像アニメーション（タイトル左側：健三） -->
+                <div class="kenzo-wrapper title-kenzo-left">
+                    <img src="kenzo.png" class="kenzo-img face1" alt="健三表情1">
+                    <img src="kenzo2.png" class="kenzo-img face2" alt="健三表情2">
+                </div>
+
+                <h2>₊˚✧꒰ Check! Cute Scenes ꒱✧˚₊</h2>
+            </div>
+
+            <div class="info-card love-card cutescene-card">
+
+                <!-- 🧸 キャラ画像アニメーション（右下：誠一） -->
+                <div class="seiichi-wrapper deco-seiichi-right">
+                    <img src="seiichi.png" class="seiichi-img face1" alt="キャラ表情1">
+                    <img src="seiichi2.png" class="seiichi-img face2" alt="キャラ表情2">
+                </div>
+
+                <div class="scene-list">
+
+                    <div class="scene-item">
+                        <div class="scene-title">🎬 YouTubeで見るかわいいまどか ①</div>
+                        
+                        <div class="video-responsive">
+                            <iframe src="https://www.youtube.com/embed/Narw1snAMHI?si=w-TY84c4GSLPGJdV" allowfullscreen></iframe>
+                        </div>
+
+                        <div class="scene-desc">
+                            ごめん寝のシーンがめっちゃかわいい😴
+                        </div>
+                    </div>
+
+                    <div class="scene-item">
+                        <div class="scene-title">🎬 YouTubeで見るかわいいまどか ②</div>
+                        
+                        <div class="video-responsive">
+                            <iframe src="https://www.youtube.com/embed/xlohaiCU5jQ?si=HDteW3rTPWzbPytK" allowfullscreen></iframe>
+                        </div>
+
+                        <div class="scene-desc">
+                            「誠一が免許取ったのは僕のためだもんね」って言ってるまどかかわいい🚗<br>
+                            3人が仲良しでによによしてしまう🤭<br>
+                        </div>
+                    </div>
+
+                    <div class="scene-item">
+                        <div class="scene-title">💬 公式X (Twitter) のおすすめポスト</div>
+                        
+                        <blockquote class="twitter-tweet">
+                            <a href="https://x.com/hundrednote100/status/2018142433029345375?s=20"></a>
+                        </blockquote>
+                        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+                        <div class="scene-desc">
+                            ツインテールの日のまどか🎀<br>
+                            いつもと違う白いパジャマでかわいい🤍<br>
+                        </div>
+                    </div>
+
+                    <div class="scene-item">
+                        <div class="scene-title">💬 公式X (Twitter) のおすすめポスト</div>
+                        
+                        <blockquote class="twitter-tweet">
+                            <a href="https://x.com/hundrednote100/status/1847789831654691258?s=20"></a>
+                        </blockquote>
+                        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+                        <div class="scene-desc">
+                            かわいいまどかがいっぱい…🥳<br>
+                            健三にはこれからも頑張ってほしい🤝<br>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. ギャラリーエリア -->
+        <div class="section-container">
+            <div class="section-divider"></div>
+
+            <h2>₊˚✧꒰ Gallery ꒱✧˚₊</h2>
+
+            <div class="gallery-intro-card">
+                <!-- 📎 クリップ画像 -->
+                <img src="clip.png" class="deco-clip" alt="クリップ装飾">
+
+                <p>
+                    先生の水色ベースの銀髪＋水色の瞳も好きだけど、<br>
+                    公式の灰色(紫色)ベースの銀髪＋紫色の瞳の銀髪も好き…💕<br>
+                    <br>
+                    小説は銀色に輝いて見える淡い色をした髪に、光の加減で銀色みを帯びている黒い瞳👀<br>
+                    <br>
+                    ウルフっぽくするか、ミディアムショートにするかも悩みがち😵<br>
+                    どれも好きだから描くとき迷う💦<br>
+                </p>
+            </div>
+
+            <!-- 画像一覧 -->
+            <div class="gallery-list">
+                <!-- イラスト1枚目 -->
+                <div class="gallery-item">
+                    <img src="madoka_nekomimi.png" alt="まどかのイラスト1">
+                    <div class="circle-bubble bubble-bottom-left">
+                        2周年記念POPUP<br>
+                        ビジュアルの<br>
+                        まどか<br>
+                    </div>
+                </div>
+
+                <!-- イラスト2枚目 -->
+                <div class="gallery-item">
+                    <img src="madoka_nekomimi2.png" alt="まどかのイラスト2">
+                    <div class="circle-bubble bubble-bottom-right">
+                        グラフアート<br>
+                        猫ver.まどか<br>
+                    </div>
+                </div>
+
+                <!-- イラスト3枚目 -->
+                <div class="gallery-item">
+                    <img src="swallow_tail.png" alt="まどかのイラスト3">
+                </div>
+
+                <!-- イラスト4枚目 -->
+                <div class="gallery-item">
+                    <img src="yuimado.png" alt="まどかのイラスト4">
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 鏡ギミック -->
+        <div class="mirror-wrapper">
+            <img src="mirror_normal.png" id="mirrorImg" class="mirror-img" alt="鏡">
+        </div>
+
+        <!-- 5. もどるボタン -->
+        <a href="home.html" class="back-btn">← もどる</a>
+
+    </div>
+
+    <script>
+        const mirror = document.getElementById('mirrorImg');
+        
+        mirror.addEventListener('click', function() {
+            if (this.src.includes('mirror_break.png')) return;
+
+            this.classList.add('shake-anim');
+
+            setTimeout(() => {
+                this.src = 'mirror_break.png';
+            }, 180);
+
+            this.addEventListener('animationend', function() {
+                this.classList.remove('shake-anim');
+            }, { once: true });
+        });
+
+        // ▼ ギャルゲー風：1文字ずつ表示＆クリック送り
+        const dialogueBox = document.getElementById('dialogueBox');
+        const dialogueText = document.getElementById('dialogueText');
+        let serifuArray = ['だって仕事したくないんだもーん'];
+        let currentIndex = 0;
+
+        const typingSpeed = 55; // 1文字あたりの表示間隔（ミリ秒：小さいほど速い）
+        let typingTimer = null;
+        let isTyping = false;
+        let currentFullHtml = '';
+
+        // HTML文字列（<br>や絵文字など）を1文字ずつ分解する
+        function tokenizeHtml(html) {
+            const tokens = [];
+            let i = 0;
+            while (i < html.length) {
+                if (html[i] === '<') {
+                    const closeIndex = html.indexOf('>', i);
+                    if (closeIndex !== -1) {
+                        tokens.push(html.slice(i, closeIndex + 1));
+                        i = closeIndex + 1;
+                        continue;
+                    }
+                }
+                // サロゲートペア（絵文字など）を1文字として扱う
+                const codePoint = html.codePointAt(i);
+                const char = String.fromCodePoint(codePoint);
+                tokens.push(char);
+                i += char.length;
+            }
+            return tokens;
+        }
+
+        // 1文字ずつ表示を開始する関数
+        function startTyping(html) {
+            clearTimeout(typingTimer);
+            currentFullHtml = html;
+            const tokens = tokenizeHtml(html);
+            let charIndex = 0;
+            isTyping = true;
+            dialogueText.innerHTML = '';
+
+            function step() {
+                if (charIndex < tokens.length) {
+                    dialogueText.innerHTML += tokens[charIndex];
+                    charIndex++;
+                    typingTimer = setTimeout(step, typingSpeed);
+                } else {
+                    isTyping = false;
+                }
+            }
+
+            step();
+        }
+
+        // serifu.html を読み込む
+        fetch('serifu.html')
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const items = doc.querySelectorAll('#serifu-list li');
+                if (items.length > 0) {
+                    serifuArray = Array.from(items).map(li => li.innerHTML.trim());
+                    currentIndex = 0;
+                    startTyping(serifuArray[0]);
+                }
+            })
+            .catch(() => {
+                startTyping(serifuArray[0]);
+            });
+
+        // クリック時の挙動
+        dialogueBox.addEventListener('click', function() {
+            if (isTyping) {
+                // 表示途中なら全文を一気に表示
+                clearTimeout(typingTimer);
+                dialogueText.innerHTML = currentFullHtml;
+                isTyping = false;
+            } else {
+                // 表示完了後なら次のセリフへ
+                currentIndex = (currentIndex + 1) % serifuArray.length;
+                startTyping(serifuArray[currentIndex]);
+            }
+        });
+    </script>
+</body>
+</html>
+```[cite: 3, 4]
